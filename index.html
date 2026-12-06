@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitarg Shukla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site for a finance student: confident, precise, a little sporty
+   IDEA a deal tombstone / fund factsheet: one person's track record laid out like a fund's history
+   PICTURE a true-scale timeline 2023–2029, every role and programme as a bar, today marked
+   COLOUR black and white, one field of mint #b8f5d0; night: black ground, mint as ink
+   TYPE Space Grotesk 700 for names and figures + Inter for text
+   LAYOUT laptop: mint column with name and key figures beside the timeline; phone: name, timeline, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f0);--mint:light-dark(#b8f5d0,#0b0b0b);--mintink:light-dark(#0b0b0b,#b8f5d0);--soft:light-dark(#5b5f5d,#a9aeab);--line:light-dark(#e3e5e4,#262826);--panel:light-dark(#f5f6f5,#151615);--bar2:light-dark(#3f8f63,#b8f5d0);--bar3:light-dark(#a9b1ad,#5d625f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,44px);margin:0 0 8px}
+h3{font-size:20px;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--mint);color:var(--mintink);border-bottom:1px solid color-mix(in srgb,var(--mintink) 12%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+nav .mark{font:700 18px "Space Grotesk",Inter,sans-serif;text-decoration:none;margin-right:auto;padding:8px 0}
+nav .links{display:flex;flex-wrap:wrap;gap:0 18px}
+nav .links a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 0;display:inline-block}
+nav .links a:hover,nav .links a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:900px){nav{position:sticky}}
+</style>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Vitarg Shukla</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--bg)}
+.hero .side{background:var(--mint);color:var(--mintink);padding:clamp(32px,4vw,64px) max(5vw,16px);display:flex;flex-direction:column;gap:28px}
+.hero h1{font-size:clamp(52px,7vw,92px);margin:0}
+.hero .tag{font-size:18px;max-width:34ch;margin:0}
+.hero .where{font-size:15px;margin:0;opacity:.8}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--mintink)}
+.btn.solid{background:var(--mintink);color:var(--mint)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--mintink);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1.5px solid var(--mintink);padding-top:20px;margin-top:auto}
+.figs .num{font-size:clamp(28px,3vw,38px);font-weight:700;white-space:nowrap}
+.figs p{margin:4px 0 0;font-size:13.5px;line-height:1.35}
+.hero .tl{padding:clamp(32px,4vw,64px) max(5vw,16px) clamp(32px,4vw,48px) clamp(24px,3vw,48px);display:flex;flex-direction:column}
+.tl h2{font-size:22px;margin:0 0 4px}
+.tl .sub{color:var(--soft);font-size:14px;margin:0 0 18px}
+.gantt{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);row-gap:9px;column-gap:14px;align-items:center;flex:1}
+.gantt .lab{font-size:14px;line-height:1.25}
+.gantt .lab small{display:block;color:var(--soft);font-size:13px}
+.track{position:relative;height:22px;border-left:1px solid var(--line)}
+.bar{position:absolute;top:3px;height:16px;border-radius:3px;background:var(--ink);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.bar.w{background:var(--bar2)}.bar.v{background:var(--bar3)}
+.bar.plan{background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 10px);opacity:.55;animation:none}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.yrs{position:relative;height:20px;font-size:13px;color:var(--soft)}
+.yrs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.grid-lines{position:absolute;inset:0;pointer-events:none}
+.today{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid #e8251a}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin-top:16px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--ink)}
+.key i.w{background:var(--bar2)}.key i.v{background:var(--bar3)}.key i.t{background:#e8251a;width:3px}
+.key i.p{background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 7px);opacity:.55}
+.chart{position:relative}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.figs{margin-top:8px}}
+@media(max-width:600px){.gantt{grid-template-columns:minmax(0,1fr);row-gap:2px}.gantt .lab{margin-top:10px}.gantt .lab small{display:inline;margin-left:6px}.gantt .ylab{display:none}.yrs span:nth-child(even){display:none}}
+</style>
+<header class="hero" id="top">
+  <div class="side">
+    <h1>Vitarg Shukla</h1>
+    <p class="tag">Economics and business student at Erasmus School of Economics, covering equities and global markets, with sovereign credit research behind me and a habit of starting finance-focused ventures.</p>
+    <p class="where">Rotterdam, Netherlands</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:vitarg.shukla@gmail.com">Email me</a>
+      <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="https://www.linkedin.com/in/vitshukla" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="figs">
+      <div><div class="num">9.17<span style="font-size:.55em">/10</span></div><p>Final IB Diploma GPA, four HL subjects</p></div>
+      <div><div class="num">No. 1</div><p>Belgian badminton ranking, U16 and U17</p></div>
+      <div><div class="num">8.1<span style="font-size:.55em">/10</span></div><p>ESE GPA after block 1</p></div>
+    </div>
+  </div>
+  <div class="tl">
+    <h2>Track record, to scale</h2>
+    <p class="sub">Every programme and role since 2023, drawn on one time axis.</p>
+    <div class="chart">
+      <div class="gantt" id="gantt"></div>
+    </div>
+    <div class="key">
+      <span><i></i>Study</span><span><i class="w"></i>Finance roles</span><span><i class="v"></i>Ventures and leadership</span><span><i class="p"></i>Expected</span><span><i class="t"></i>Today</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{margin:0 0 16px;max-width:66ch}
+.facts{background:var(--panel);border-radius:10px;padding:24px;display:grid;gap:18px}
+.facts div{display:grid;gap:2px}
+.facts dt{font-size:13px;color:var(--soft);font-weight:500}
+.facts dd{margin:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p class="lead">First-year International Bachelor in Economics and Business Economics student, aiming for a career across investment banking, corporate banking and asset management.</p>
+      <p>I finished the IB Diploma at Antwerp International School in Belgium and moved to Rotterdam in 2026 to study at Erasmus School of Economics. I want an international career rather than one tied to a single market.</p>
+      <p>My interest in markets started early. In 2023 I co-founded Bakhoor, a natural perfume and oud venture in India, where I look after financial strategy and business development. At school I founded the Finance Club and ran weekly sessions with stock-market simulations and Shark Tank rounds for younger students. In summer 2025 I interned at CareEdge Global Ratings in Mumbai, researching sovereign CDS spreads, bond yields and credit ratings, and presented my findings to the Directors of the ratings team.</p>
+      <p>At Erasmus I am a Junior Equity Research Analyst at Ad Astra Capital, part of the B&amp;R Beurs investment society, and an analyst on the Global Markets team of the Asset Management Study Association. I am most drawn to equity research and asset management, with a growing interest in quantitative research and algorithmic trading.</p>
+      <p>Outside finance I have played badminton at international level for Belgium, captained my school's varsity football team, and I like to run and cook. I keep up with markets through the Financial Times and The Economist.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Rotterdam, Netherlands</dd></div>
+      <div><dt>Studying</dt><dd>BSc IBEB, Erasmus School of Economics, 2026 to 2029</dd></div>
+      <div><dt>Interests in finance</dt><dd class="chips"><span>Equity research</span><span>Asset management</span><span>Corporate banking</span><span>Quant research</span><span>Banking and telecom sectors</span></dd></div>
+      <div><dt>Languages</dt><dd>English (fluent), Hindi (fluent), Dutch (intermediate)</dd></div>
+      <div><dt>Tools</dt><dd class="chips"><span>Excel</span><span>Python</span><span>Economic analysis</span><span>Mathematical analysis</span><span>International trade</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.edu-band{background:var(--panel)}
+.school{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);padding:28px 0;border-top:1.5px solid var(--ink)}
+.school .when{font-size:14px;color:var(--soft);margin-top:6px;white-space:nowrap}
+.school .inst{font-size:15px;margin-top:6px}
+.school ul{margin:0;padding-left:1.1em}
+.school li{margin-bottom:6px}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin:0 0 20px}
+.subj{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.subj b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px;line-height:1.2}
+.subj span{font-size:13px;color:var(--soft)}
+.subj .lvl.sl{background:var(--bg);color:var(--ink)}
+.subj .lvl{display:inline-block;background:var(--mint);color:var(--mintink);border:1px solid var(--mintink);font-weight:600;border-radius:4px;padding:0 6px;margin-bottom:8px;font-size:13px}
+.course{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+@media(max-width:700px){.school{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band edu-band" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="lead">An economics and business degree in Rotterdam, built on a maths-heavy IB Diploma with four Higher Level subjects.</p>
+
+    <div class="school">
+      <div>
+        <h3>BSc International Bachelor Economics and Business Economics</h3>
+        <div class="inst">Erasmus School of Economics, Erasmus University Rotterdam</div>
+        <div class="when">Sep 2026 – Jun 2029 (expected)</div>
+      </div>
+      <div>
+        <p style="margin-top:0">Year one covers the core of economics and business: accounting, mathematics, microeconomics, programming and academic skills.</p>
+        <div class="course chips"><span>Accounting</span><span>Introduction to Mathematics</span><span>Microeconomics</span><span>Programming</span><span>Academic Skills</span></div>
+        <ul>
+          <li>Junior Equity Research Analyst, Ad Astra Capital (B&amp;R Beurs)</li>
+          <li>Analyst, Global Markets team, Asset Management Study Association (AMSA)</li>
+          <li>GPA after block 1: 8.1 out of 10</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="school">
+      <div>
+        <h3>International Baccalaureate Diploma Programme</h3>
+        <div class="inst">Antwerp International School, Belgium</div>
+        <div class="when">Sep 2024 – May 2026</div>
+      </div>
+      <div>
+        <div class="subjects">
+          <div class="subj"><span class="lvl">HL</span><b>Mathematics: Analysis and Approaches</b><span>Excellence Award</span></div>
+          <div class="subj"><span class="lvl">HL</span><b>Economics</b><span>Excellence Award</span></div>
+          <div class="subj"><span class="lvl">HL</span><b>Business Management</b><span>Higher Level</span></div>
+          <div class="subj"><span class="lvl">HL</span><b>Environmental Systems and Societies</b><span>Higher Level</span></div>
+          <div class="subj"><span class="lvl sl">SL</span><b>English A</b><span>Standard Level</span></div>
+          <div class="subj"><span class="lvl sl">SL</span><b>Spanish ab initio</b><span>Standard Level</span></div>
+        </div>
+        <ul>
+          <li>Final GPA 9.17 out of 10</li>
+          <li>Excellence Awards in IB Economics HL and Mathematics AA HL</li>
+          <li>Mentorship Programme Achiever, Antwerp International School</li>
+          <li>Extended Essay in Economics on Oracle's 2022 acquisition of Cerner</li>
+          <li>Mathematics Internal Assessment on drag force and the trajectory of a badminton serve</li>
+          <li>Founder of the school Finance Club and captain of the varsity football team</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.job{padding:22px 0;border-top:1px solid var(--line)}
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.job .date{font-size:14px;color:var(--soft);white-space:nowrap}
+.job .org{font-size:15px;color:var(--soft);margin:4px 0 10px}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin-bottom:4px}
+.job .k{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;margin-bottom:10px;background:var(--bar2);color:var(--bg)}
+.job .k.v{background:var(--bar3);color:var(--ink)}
+@media(max-width:760px){.jobs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead">From sovereign credit research in Mumbai to equity coverage in Rotterdam, plus two ventures started along the way.</p>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<style>
+.res-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.rcard{border-top:1.5px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.rcard .who{font-size:14px;color:var(--soft)}
+.rcard p{margin:0}
+.rcard ul{margin:0;padding-left:1.1em}
+.rcard li{margin-bottom:5px}
+.rq{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(20px,2.2vw,26px);line-height:1.2;letter-spacing:-.01em;margin:4px 0 6px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.step{background:var(--panel);border-radius:8px;padding:14px;position:relative}
+.step b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;line-height:1.2;margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--soft);line-height:1.35;display:block}
+.step .t{display:inline-block;font-size:13px;font-weight:600;background:var(--mint);color:var(--mintink);border-radius:4px;padding:0 6px;margin-bottom:8px}
+.status{font-size:13.5px;color:var(--soft)}
+.wide{grid-column:1/-1}
+.pill{display:inline-block;font-size:13px;font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:1px 10px;margin-right:6px}
+@media(max-width:820px){.res-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Research and markets work</h2>
+    <p class="lead">What I am working on now at Erasmus: macro research with AMSA's Global Markets Committee and equity pitches with Ad Astra Capital's fundamental team.</p>
+    <div class="res-grid">
+
+      <article class="rcard wide" style="background:var(--bg);border-radius:10px;border-top:0;padding:24px">
+        <div><span class="pill">In progress</span><span class="who">AMSA Global Markets Committee · Deep Dive desk · co-authored with a teammate</span></div>
+        <p class="rq">Does gold still hedge an AI-heavy equity portfolio when oil shocks hit, or does the real-yield channel cancel it out?</p>
+        <p>In 2026, oil shocks have pushed inflation expectations and rate-hike risk up together. Gold is supposed to protect a portfolio in that kind of episode, but higher real yields work against it. Our paper tests which effect wins for a portfolio concentrated in AI and semiconductor stocks, and whether Treasuries do the job better.</p>
+        <div class="flow">
+          <div class="step"><span class="t">Portfolio</span><b>AI and tech equities</b><span>Nasdaq-100 (QQQ) plus semiconductors (SOXX)</span></div>
+          <div class="step"><span class="t">Hedge sleeve</span><b>Gold vs Treasuries</b><span>GLD against TLT and IEF, at weights from 0% to 20%</span></div>
+          <div class="step"><span class="t">Test</span><b>By real-yield regime</b><span>Results split by TIPS real-yield regime to isolate the rate channel</span></div>
+        </div>
+        <p class="status">Version 1 narrowed the portfolio to AI and tech only. Reviewed by the desk's team lead.</p>
+      </article>
+
+      <article class="rcard">
+        <div class="who">Ad Astra Capital, B&amp;R Beurs · Fundamental equity team</div>
+        <h3>Stock pitches and valuation</h3>
+        <p>I am part of the fundamental equity team, which covers banking, healthcare, technology and defence inside a student-run multi-strategy fund simulation. Every team meeting, each analyst brings three to five stock pitches. The team favours catalyst-driven ideas with a shorter return horizon.</p>
+        <ul>
+          <li>Build each pitch around a clear thesis, a catalyst and a valuation that shows the upside</li>
+          <li>Personal coverage across tech, semiconductors and financials, from AI infrastructure to banks and telecom</li>
+          <li>Bring the rates backdrop into equity calls, especially for banks and long-duration tech</li>
+        </ul>
+      </article>
+
+      <article class="rcard">
+        <div class="who">AMSA Global Markets Committee · since Sep 2026</div>
+        <h3>Macro research and market recaps</h3>
+        <p>The committee meets every two weeks and publishes monthly macro research on global markets. I contribute to the analysis of monetary and fiscal policy and political events, and in November 2026 I hosted the committee's Market Recap segment.</p>
+        <ul>
+          <li>Trading the CME Group futures trading challenge with the Global Markets group, starting from $100,000; ranked 6th as of early December 2026</li>
+          <li>Positions run with defined take-profit and stop-loss brackets</li>
+        </ul>
+      </article>
+
+      <article class="rcard wide">
+        <div class="who">CareEdge Global Ratings, Mumbai · Summer 2025</div>
+        <h3>Sovereign credit research</h3>
+        <p>Compared sovereign CDS spreads, bond yields and credit ratings across countries at different stages of development, to judge their relative economic stability. Presented the findings to the Directors of the ratings team in a boardroom setting.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.ach-band{background:var(--mint);color:var(--mintink)}
+.ach-band .lead{color:inherit;opacity:.8}
+.ach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.ach h3{font-size:22px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid var(--mintink)}
+.ach ul{list-style:none;margin:0;padding:0}
+.ach li{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--mintink) 18%,transparent)}
+.ach li b{display:block;font-weight:600}
+.ach li span{font-size:14px;opacity:.8}
+@media(max-width:860px){.ach{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ach-band" id="achievements">
+  <div class="wrap">
+    <h2>Achievements</h2>
+    <p class="lead">Academic awards, research, certifications and sport.</p>
+    <div class="ach">
+      <div>
+        <h3>Academic</h3>
+        <ul>
+          <li><b>Excellence Award, IB Economics HL</b><span>Antwerp International School</span></li>
+          <li><b>Excellence Award, IB Mathematics AA HL</b><span>Antwerp International School</span></li>
+          <li><b>Distinction, Fermat Mathematics Competition</b><span>University of Waterloo, Centre for Education in Mathematics and Computing</span></li>
+          <li><b>Mentorship Programme Achiever</b><span>Antwerp International School</span></li>
+          <li><b>Two-time Gold Medalist, District Talenthunt Contest</b><span>Tikamgarh, India</span></li>
+          <li><b>1st place, inaugural inter-school Shark Tank Competition</b><span>With Bakhoor, against six schools; won a virtual investment prize</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Research and certifications</h3>
+        <ul>
+          <li><b>Oracle's 2022 acquisition of Cerner</b><span>IB Extended Essay in Economics: to what extent was it an effective strategy to improve Oracle's profitability in the healthcare market?</span></li>
+          <li><b>Drag force and the badminton serve</b><span>IB Mathematics Internal Assessment: a mathematical investigation into the effect of drag on the trajectory of a serve</span></li>
+          <li><b>Corporate Finance Foundations</b><span>CFI Professional Certificate</span></li>
+          <li><b>The Data Science of Economics, Banking, and Finance</b><span>Certification</span></li>
+          <li><b>Algorithmic Trading and Finance Models with Python, R, and Stata</b><span>Essential Training</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sport</h3>
+        <ul>
+          <li><b>International badminton player for Belgium</b><span>Badminton Europe U17 circuit</span></li>
+          <li><b>Belgian National Champion</b><span>Badminton</span></li>
+          <li><b>Ranked No. 1 in U16 and U17</b><span>Belgian badminton rankings</span></li>
+          <li><b>Sponsored by Victor Europe</b><span>Badminton equipment sponsorship</span></li>
+          <li><b>Captain, Varsity Football Team</b><span>Antwerp International School</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,56px)}
+.lines{display:grid;gap:0}
+.lines a,.lines div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-top:1.5px solid var(--ink);text-decoration:none;font-size:18px;font-weight:500}
+.lines span{color:var(--soft);font-size:14px;font-weight:400}
+.lines a:hover b,.lines a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.lines b{overflow-wrap:anywhere;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:20px max(5vw,16px)}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p class="lead" style="margin:0">I am looking for opportunities in finance and banking, including spring insight programmes and internships. The quickest way to reach me is by email, phone or LinkedIn.</p>
+    </div>
+    <div class="lines">
+      <a href="mailto:vitarg.shukla@gmail.com"><span>Email</span><b>vitarg.shukla@gmail.com</b></a>
+      <a href="https://www.linkedin.com/in/vitshukla" target="_blank" rel="noopener"><span>LinkedIn</span><b>linkedin.com/in/vitshukla</b></a>
+      <a href="tel:+32470353728"><span>Phone</span><b>+32 470 35 37 28</b></a>
+      <a href="cv.pdf" target="_blank" rel="noopener"><span>CV</span><b>Download PDF</b></a>
+      <div><span>Location</span><b>Rotterdam, Netherlands</b></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Vitarg Shukla</span><span>Updated December 2026</span></div></footer>
+
+<script>
+{
+  const start = 2023 + 6/12, end = 2029 + 7/12;
+  const today = 2026 + 11/12 + 6/365;
+  const ym = (y, m) => y + (m - 1) / 12;
+  const items = [
+    {n:"Bakhoor", s:"Co-founder", a:ym(2023,8), b:today, k:"v"},
+    {n:"IB Diploma", s:"Antwerp Intl School", a:ym(2024,9), b:ym(2026,6), k:"e"},
+    {n:"Finance Club", s:"Founder", a:ym(2024,9), b:ym(2026,4), k:"v"},
+    {n:"Intech Organics", s:"Job shadowing", a:ym(2025,4), b:ym(2025,6), k:"w"},
+    {n:"CareEdge Global Ratings", s:"Summer research intern", a:ym(2025,7), b:ym(2025,9), k:"w"},
+    {n:"WellPrepped Labs", s:"Student ambassador", a:ym(2025,10), b:today, k:"v"},
+    {n:"Erasmus School of Economics", s:"BSc IBEB", a:ym(2026,9), b:ym(2029,7), k:"e", plan:true},
+    {n:"AMSA Global Markets", s:"Analyst", a:ym(2026,9), b:today, k:"w"},
+    {n:"Ad Astra Capital", s:"Junior equity research", a:ym(2026,11), b:today, k:"w"}
+  ];
+  const pct = v => ((v - start) / (end - start) * 100).toFixed(2);
+  const years = [2024,2025,2026,2027,2028,2029];
+  let h = '<div class="ylab"></div><div class="yrs">' + years.map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('') + '</div>';
+  h += items.map(it => {
+    let bars;
+    if (it.plan) {
+      bars = `<div class="bar" style="left:${pct(it.a)}%;width:${(pct(today) - pct(it.a)).toFixed(2)}%"></div>` +
+             `<div class="bar plan" style="left:${pct(today)}%;width:${(pct(it.b) - pct(today)).toFixed(2)}%"></div>`;
+    } else {
+      const cls = it.k === 'w' ? ' w' : it.k === 'v' ? ' v' : '';
+      bars = `<div class="bar${cls}" style="left:${pct(it.a)}%;width:${Math.max(0.8, pct(it.b) - pct(it.a)).toFixed(2)}%"></div>`;
+    }
+    const lines = years.map(y => `<i style="position:absolute;top:0;bottom:0;left:${pct(y)}%;border-left:1px dashed var(--line)"></i>`).join('');
+    return `<div class="lab">${it.n}<small>${it.s}</small></div><div class="track">${lines}${bars}<span class="today" style="left:${pct(today)}%"></span></div>`;
+  }).join('');
+  document.getElementById('gantt').innerHTML = h;
+
+  const jobs = [
+    {t:"Junior Equity Research Analyst", o:"Ad Astra Capital, B&R Beurs Erasmus Investment Society · Rotterdam", d:"Nov 2026 – present", k:"Finance",
+     p:["Research and value listed equities across tech, semiconductors and financials in a student-run multi-strategy fund simulation","Coverage spans AI infrastructure, banking, telecom, industrials, consumer and healthcare, with rates context for equities"]},
+    {t:"Analyst, Global Markets Team", o:"Asset Management Study Association (AMSA), Erasmus University Rotterdam", d:"Sep 2026 – present", k:"Finance",
+     p:["Contribute to monthly macro research on global markets, covering monetary and fiscal policy and political events"]},
+    {t:"Summer Research Intern", o:"CareEdge Global Ratings · Mumbai, India", d:"Jul – Aug 2025", k:"Finance",
+     p:["Researched sovereign CDS spreads, bond yields and credit ratings across countries at different stages of development","Assessed relative economic stability and presented findings to the Directors of the Ratings team in a boardroom setting"]},
+    {t:"Job Shadowing Analyst", o:"Intech Organics", d:"Apr – May 2025", k:"Finance",
+     p:["Gained exposure to supply chain, marketing strategy, board-level decision-making and international financial markets"]},
+    {t:"Co-Founder", o:"Bakhoor · India", d:"Aug 2023 – present", k:"Venture",
+     p:["Co-founded a natural perfume and oud venture, overseeing financial strategy and business development","Won 1st place and a virtual investment prize at the inaugural inter-school Shark Tank Competition (six schools)"]},
+    {t:"Founder", o:"Finance Club, Antwerp International School", d:"Sep 2024 – Mar 2026", k:"Leadership",
+     p:["Led weekly finance sessions for 20–30 students (Grades 6–11) with stock-market simulations and Shark Tank activities"]},
+    {t:"Student Ambassador", o:"WellPrepped Labs · London, UK", d:"Oct 2025 – present", k:"Leadership",
+     p:["Run awareness sessions across schools in Antwerp, Belgium"]}
+  ];
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  document.getElementById('jobs').innerHTML = jobs.map(j => `
+    <article class="job">
+      <span class="k${j.k === 'Finance' ? '' : ' v'}">${j.k}</span>
+      <div class="top"><h3>${esc(j.t)}</h3><span class="date">${j.d}</span></div>
+      <div class="org">${esc(j.o)}</div>
+      <ul>${j.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    </article>`).join('');
+}
+</script>
+</body>
+</html>
